@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://cv83ge66kyswm"]
 
+[ext_resource type="Script" uid="uid://ry8mdsbwsn56" path="res://Scripts/crank.gd" id="1_tkptf"]
 [ext_resource type="Texture2D" uid="uid://st2ms0rsu7yl" path="res://Sprites/crank.png" id="1_vfiox"]
+[ext_resource type="Texture2D" uid="uid://bhalw6fvu30wi" path="res://Sprites/crank numers.png" id="2_wditd"]
 
 [node name="Crank" type="CanvasLayer" unique_id=327368749]
+script = ExtResource("1_tkptf")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1806963193]
 offset_right = 40.0
@@ -12,5 +15,9 @@ offset_bottom = 40.0
 layout_mode = 2
 
 [node name="crank sprite" type="Sprite2D" parent="MarginContainer/TextureRect" unique_id=1926401101]
-position = Vector2(16, 16)
+position = Vector2(24, 24)
 texture = ExtResource("1_vfiox")
+
+[node name="crank numbers" type="Sprite2D" parent="MarginContainer/TextureRect" unique_id=957796483]
+position = Vector2(24, 24)
+texture = ExtResource("2_wditd")

@@ -30,6 +30,7 @@ func _input(event: InputEvent) -> void:
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	is_on_floor = false
 	for i in state.get_contact_count():
-		if state.get_contact_local_normal(i).dot(Vector2.UP) > .7:
+		var angle := state.get_contact_local_normal(i).angle_to(Vector2.UP)
+		if abs(angle) < 1:
 			is_on_floor = true
 			break
