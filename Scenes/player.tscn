@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dicmo1knl0gl2"]
+
+[ext_resource type="Script" uid="uid://dt5favqjd7t87" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://chh6j7mp8pn26" path="res://Sprites/baller ball.png" id="1_v0iea"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kh1ki"]
+radius = 15.033297
+
+[node name="Player" type="RigidBody2D" unique_id=51225233]
+contact_monitor = true
+max_contacts_reported = 100
+script = ExtResource("1_cvnsp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=957869949]
+texture = ExtResource("1_v0iea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=291472331]
+shape = SubResource("CircleShape2D_kh1ki")
