@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://lc7pg85i2wmg"]
+
+[ext_resource type="Script" uid="uid://fg53bnfemq16" path="res://Scripts/button.gd" id="1_1cmwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kh1ki"]
+size = Vector2(16, 2)
+
+[node name="Button" type="Area2D" unique_id=1778809486]
+script = ExtResource("1_1cmwl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1306039205]
+offset_left = -8.0
+offset_right = 8.0
+offset_bottom = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32883917]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_kh1ki")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

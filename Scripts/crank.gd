@@ -2,6 +2,9 @@ class_name CrankScene
 extends CanvasLayer
 
 @onready var crank_sprite: Sprite2D = $"MarginContainer/TextureRect/crank sprite"
+@onready var crank_switch: AudioStreamPlayer2D = $"crank switch"
+@onready var crank_11: AudioStreamPlayer2D = $"crank 11"
+@onready var crank_11_off: AudioStreamPlayer2D = $"crank 11 off"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

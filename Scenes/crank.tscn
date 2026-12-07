@@ -21,3 +21,9 @@ texture = ExtResource("1_vfiox")
 [node name="crank numbers" type="Sprite2D" parent="MarginContainer/TextureRect" unique_id=957796483]
 position = Vector2(24, 24)
 texture = ExtResource("2_wditd")
+
+[node name="crank switch" type="AudioStreamPlayer2D" parent="." unique_id=4582438]
+
+[node name="crank 11" type="AudioStreamPlayer2D" parent="." unique_id=635992625]
+
+[node name="crank 11 off" type="AudioStreamPlayer2D" parent="." unique_id=602313296]

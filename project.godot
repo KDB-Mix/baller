@@ -33,6 +33,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [gui]
 
+theme/default_font_multichannel_signed_distance_field=true
 theme/custom="uid://wmxonkw80ept"
 
 [input]
