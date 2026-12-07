@@ -6,6 +6,7 @@ extends Node2D
 @onready var tutorial_crank_up: RichTextLabel = $"Tutorials/Tutorial crank up"
 @onready var switchable_tiles_1: TileMapLayer = $"switchable tiles 1"
 @onready var camera_2d: Camera2D = $Player/Camera2D
+@onready var tutorial_crank_down: RichTextLabel = $"Tutorials/Tutorial crank down"
 
 func _ready() -> void:
 	GlobalValues.input_device_changed.connect(_on_input_device_changed)
@@ -32,9 +33,11 @@ func _on_input_device_changed(type: GlobalValues.InputType):
 	var icon_path_move = "res://Sprites/AD icon.png"
 	var icon_jump = "Space"
 	var crank_up = "mouse wheel up"
+	var crank_down = "mouse wheel down"
 	if type != GlobalValues.InputType.KEYBOARD_MOUSE:
 		icon_path_move = "res://Sprites/Analog icon left.png"
 		crank_up = "Rb"
+		crank_down = "Lb"
 		match type:
 			GlobalValues.InputType.XBOX:
 				icon_jump = "[img]res://Sprites/icon A.png[/img]"
@@ -48,6 +51,7 @@ func _on_input_device_changed(type: GlobalValues.InputType):
 	tutorial_move.text = "Hello! Use [img]"+icon_path_move+"[/img] to move"
 	tutorial_jump.text = "Press "+icon_jump+" to jump"
 	tutorial_crank_up.text = "Press "+crank_up+" to jump higher\nYou can see the crank in the top left corner"
+	tutorial_crank_down.text = "Crank down with "+crank_down
 	
 func button_pressed(button_id: String):
 	if button_id == "tutorial_1":
