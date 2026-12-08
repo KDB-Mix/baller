@@ -1,6 +1,6 @@
 # Baller
 
-Made for **jame gam** from hack club and RetroCrow
+Made for MFG gambler jam from hack club and RetroCrow
 
 ___
 You are a ball adventuring, you can change the gravity with the crank you see above you
