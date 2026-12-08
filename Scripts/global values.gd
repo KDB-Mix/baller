@@ -5,32 +5,46 @@ var _jump_mult: float = 1
 
 var checkpoint_pos: Vector2 = Vector2(196, 175)
 
-const PS_CONTROLLER_NAMES := [
+const PS_CONTROLLER_NAMES: Array[String] = [
 	"playstation",
 	"sony",
 	"dualshock",
 	"dualsense",
+	"dualsense wireless controller",
+	"dualsense edge",
+	"ps3 controller",
+	"ps4 controller",
+	"ps5 controller",
 	"wireless controller",
 	"sixaxis",
+	"access controller for ps5",
 ]
-const XBOX_CONTROLLER_NAMES := [
+
+const XBOX_CONTROLLER_NAMES: Array[String] = [
 	"xbox",
 	"x-box",
 	"xinput",
 	"microsoft",
 	"xbox 360 controller",
 	"xbox one controller",
+	"xbox one elite 2 controller",
+	"xbox series x controller",
 	"xbox wireless controller",
 	"xbox adaptive controller",
 	"xbox 360 wireless receiver",
 ]
-const NINTENDO_CONTROLLER_NAMES := [
+
+const NINTENDO_CONTROLLER_NAMES: Array[String] = [
 	"nintendo",
+	"nintendo switch pro controller",
 	"switch",
 	"pro controller",
 	"joy-con",
+	"joy-con (l)",
+	"joy-con (r)",
 	"joycon",
 	"charging grip",
+	"hori wireless switch pad",
 ]
 
 signal input_device_changed(type: InputType)

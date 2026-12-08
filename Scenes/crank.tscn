@@ -3,6 +3,65 @@
 [ext_resource type="Script" uid="uid://ry8mdsbwsn56" path="res://Scripts/crank.gd" id="1_tkptf"]
 [ext_resource type="Texture2D" uid="uid://st2ms0rsu7yl" path="res://Sprites/crank.png" id="1_vfiox"]
 [ext_resource type="Texture2D" uid="uid://bhalw6fvu30wi" path="res://Sprites/crank numers.png" id="2_wditd"]
+[ext_resource type="AudioStream" uid="uid://cpurk7ts4xrj8" path="res://sfx/click.wav" id="4_owcch"]
+[ext_resource type="AudioStream" uid="uid://bpnmwfubrbult" path="res://sfx/11.wav" id="5_gg46c"]
+[ext_resource type="AudioStream" uid="uid://cnmwt3aqblonr" path="res://sfx/11 off.wav" id="6_ykwj2"]
+
+[sub_resource type="Animation" id="Animation_tkptf"]
+resource_name = "Normal"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(24, 24)]
+}
+
+[sub_resource type="Animation" id="Animation_rrneo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(24, 24)]
+}
+
+[sub_resource type="Animation" id="Animation_rh4jp"]
+resource_name = "Shake"
+length = 0.033333335
+loop_mode = 2
+capture_included = true
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 2,
+"values": [Vector2(23, 25), Vector2(24, 24)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_owcch"]
+_data = {
+&"Normal": SubResource("Animation_tkptf"),
+&"RESET": SubResource("Animation_rrneo"),
+&"Shake": SubResource("Animation_rh4jp")
+}
 
 [node name="Crank" type="CanvasLayer" unique_id=327368749]
 script = ExtResource("1_tkptf")
@@ -11,6 +70,24 @@ script = ExtResource("1_tkptf")
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="crank switch" type="AudioStreamPlayer2D" parent="MarginContainer" unique_id=4582438]
+stream = ExtResource("4_owcch")
+max_distance = 10000000000000.0
+attenuation = 0.0
+panning_strength = 0.0
+
+[node name="crank 11" type="AudioStreamPlayer2D" parent="MarginContainer" unique_id=635992625]
+stream = ExtResource("5_gg46c")
+max_distance = 10000000000000.0
+attenuation = 0.0
+panning_strength = 0.0
+
+[node name="crank 11 off" type="AudioStreamPlayer2D" parent="MarginContainer" unique_id=602313296]
+stream = ExtResource("6_ykwj2")
+max_distance = 10000000000000.0
+attenuation = 0.0
+panning_strength = 0.0
+
 [node name="TextureRect" type="CenterContainer" parent="MarginContainer" unique_id=1896847855]
 layout_mode = 2
 
@@ -18,12 +95,10 @@ layout_mode = 2
 position = Vector2(24, 24)
 texture = ExtResource("1_vfiox")
 
+[node name="crank animations" type="AnimationPlayer" parent="MarginContainer/TextureRect/crank sprite" unique_id=1548110269]
+libraries/ = SubResource("AnimationLibrary_owcch")
+autoplay = &"Normal"
+
 [node name="crank numbers" type="Sprite2D" parent="MarginContainer/TextureRect" unique_id=957796483]
 position = Vector2(24, 24)
 texture = ExtResource("2_wditd")
-
-[node name="crank switch" type="AudioStreamPlayer2D" parent="." unique_id=4582438]
-
-[node name="crank 11" type="AudioStreamPlayer2D" parent="." unique_id=635992625]
-
-[node name="crank 11 off" type="AudioStreamPlayer2D" parent="." unique_id=602313296]

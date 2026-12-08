@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="baller"
-run/main_scene="uid://dbjoslav0cvwo"
+run/main_scene="uid://gmmw7c1rsepx"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://b73pg4nqr6fck"
 
 [autoload]
 
@@ -35,6 +35,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 theme/default_font_multichannel_signed_distance_field=true
 theme/custom="uid://wmxonkw80ept"
+theme/custom_font="uid://cj3yss72vpwcp"
 
 [input]
 
@@ -87,6 +88,9 @@ jump={
 
 [physics]
 
+2d/run_on_separate_thread=true
+common/physics_ticks_per_second=120
+2d/physics_engine="GodotPhysics2D"
 3d/physics_engine="Jolt Physics"
 
 [rendering]
