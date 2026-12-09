@@ -6,7 +6,7 @@ func _ready() -> void:
 	var lens_tween_open: Tween = create_tween()
 	lens_tween_open.tween_property(Lens.lens_rect, "shader_parameter/lens_size", 1, .5)
 
-func _on_button_button_down() -> void:
+func _on_button_pressed() -> void:
 	var lens_tween_close: Tween = create_tween()
 	lens_tween_close.tween_property(Lens.lens_rect, "shader_parameter/lens_size", 0, .5)
 	await get_tree().create_timer(.5).timeout

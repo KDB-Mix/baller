@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" uid="uid://ci14j8ugqghun" path="res://Scripts/main_menu.gd" id="1_28flt"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_28flt"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_48xlc"]
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_1ehe0"]
+button_index = 3
+
+[sub_resource type="Shortcut" id="Shortcut_tvkrx"]
+events = [SubResource("InputEventKey_28flt"), SubResource("InputEventJoypadButton_48xlc"), SubResource("InputEventJoypadButton_1ehe0")]
+
 [node name="Main menu" type="CanvasLayer" unique_id=59262792]
 script = ExtResource("1_28flt")
 
@@ -30,6 +42,9 @@ size_flags_stretch_ratio = 0.7
 
 [node name="Button" type="Button" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=1109448861]
 layout_mode = 2
+action_mode = 0
+button_mask = 3
+shortcut = SubResource("Shortcut_tvkrx")
 text = "Play"
 
-[connection signal="button_down" from="MarginContainer/VBoxContainer/CenterContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/Button" to="." method="_on_button_pressed"]

@@ -1,6 +1,68 @@
 [gd_resource type="Theme" format=3 uid="uid://wmxonkw80ept"]
 
+[ext_resource type="Texture2D" uid="uid://e75ecptn3kai" path="res://Sprites/button rect.png" id="1_bg4e8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oid5r"]
+atlas = ExtResource("1_bg4e8")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rq1vf"]
+texture = SubResource("AtlasTexture_oid5r")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8alxu"]
+atlas = ExtResource("1_bg4e8")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cblf2"]
+texture = SubResource("AtlasTexture_8alxu")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f5ee"]
+atlas = ExtResource("1_bg4e8")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sq78s"]
+texture = SubResource("AtlasTexture_6f5ee")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pn6dm"]
+atlas = ExtResource("1_bg4e8")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0qlv7"]
+texture = SubResource("AtlasTexture_pn6dm")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw000"]
+atlas = ExtResource("1_bg4e8")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qn6q4"]
+texture = SubResource("AtlasTexture_uw000")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
 [resource]
+Button/styles/disabled = SubResource("StyleBoxTexture_rq1vf")
+Button/styles/focus = SubResource("StyleBoxTexture_cblf2")
+Button/styles/hover = SubResource("StyleBoxTexture_sq78s")
+Button/styles/normal = SubResource("StyleBoxTexture_0qlv7")
+Button/styles/pressed = SubResource("StyleBoxTexture_qn6q4")
 MarginContainer/constants/margin_bottom = 10
 MarginContainer/constants/margin_left = 10
 MarginContainer/constants/margin_right = 10
