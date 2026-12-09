@@ -51,6 +51,7 @@ signal input_device_changed(type: InputType)
 
 enum InputType {KEYBOARD_MOUSE, XBOX, PLAYSTATION, NINTENDO, GENERIC_PAD}
 var _current_device = InputType.KEYBOARD_MOUSE
+var current_controller_id: int
 
 func _process(delta: float) -> void:
 	if crank_level == 11:
@@ -64,8 +65,10 @@ func _input(event: InputEvent) -> void:
 	
 	if event is InputEventKey or event is InputEventMouseButton or (event is InputEventMouseMotion and event.relative.length() > 2):
 		new_type = InputType.KEYBOARD_MOUSE
-	elif event is InputEventJoypadButton or (event is InputEventJoypadMotion and event.axis_value > .3):
+		current_controller_id = -1
+	elif event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > .3):
 		new_type = _get_joypad_type(event.device)
+		current_controller_id = event.device
 	
 	if new_type != _current_device:
 		_current_device = new_type

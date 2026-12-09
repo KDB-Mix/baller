@@ -20,6 +20,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if !was_on_floor and is_on_floor:
 		land.play()
+		if AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master")) != 0:
+			Input.start_joy_vibration(GlobalValues.current_controller_id, .5, .2, .1)
 	direction = Input.get_vector("left", "right", "up", "down")
 	constant_torque = TORQUE*direction.x
 	was_on_floor = is_on_floor

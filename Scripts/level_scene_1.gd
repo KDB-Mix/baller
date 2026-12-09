@@ -15,24 +15,6 @@ func _ready() -> void:
 	GlobalValues.checkpoint_pos = Vector2(163, 234)
 	GlobalValues.input_device_changed.connect(_on_input_device_changed)
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("crank up"):
-		if GlobalValues.crank_level == 10:
-			crank.crank_11.play()
-		else:
-			crank.crank_switch.play()
-		GlobalValues.crank_level+=1
-		GlobalValues.crank_level = clamp(GlobalValues.crank_level, 1, 11)
-		crank.crank_sprite.rotation = deg_to_rad(30*(GlobalValues.crank_level-1))
-	if event.is_action_pressed("crank down"):
-		if GlobalValues.crank_level == 11:
-			crank.crank_11_off.play()
-		else:
-			crank.crank_switch.play()
-		GlobalValues.crank_level-=1
-		GlobalValues.crank_level = clamp(GlobalValues.crank_level, 1, 11)
-		crank.crank_sprite.rotation = deg_to_rad(30*(GlobalValues.crank_level-1))
-
 func _on_input_device_changed(type: GlobalValues.InputType):
 	var icon_path_move = "res://Sprites/AD icon.png"
 	var icon_jump = "Space"
