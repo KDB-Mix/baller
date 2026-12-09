@@ -7,6 +7,7 @@ extends Node2D
 var next_level: PackedScene = load("res://Scenes/main_menu.tscn")
 
 func _ready() -> void:
+	lens_open()
 	GlobalValues.checkpoint_pos = Vector2(182, 220)
 	crank.crank_sprite.rotation = deg_to_rad(30*(GlobalValues.crank_level-1))
 
@@ -41,5 +42,15 @@ func button_pressed(button_id: String):
 
 func _on_win_body_entered(body: Node2D) -> void:
 	if body is Player:
+		var lens_tween_close: Tween = create_tween()
+		lens_tween_close.tween_property(Lens.lens_rect, "shader_parameter/lens_size", 0, .5)
+		AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), 0)
 		await get_tree().create_timer(1).timeout
 		get_tree().change_scene_to_packed(next_level)
+
+func lens_open():
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), 0)
+	await get_tree().create_timer(.5).timeout
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), 100)
+	var lens_tween_open: Tween = create_tween()
+	lens_tween_open.tween_property(Lens.lens_rect, "shader_parameter/lens_size", 1, .5)

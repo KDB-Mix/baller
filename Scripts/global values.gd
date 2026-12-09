@@ -3,7 +3,7 @@ extends Node
 var crank_level: int = 1
 var _jump_mult: float = 1
 
-var checkpoint_pos: Vector2 = Vector2(196, 175)
+var checkpoint_pos: Vector2 = Vector2(163, 234)
 
 const PS_CONTROLLER_NAMES: Array[String] = [
 	"playstation",

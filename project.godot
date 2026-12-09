@@ -18,6 +18,7 @@ config/icon="uid://b73pg4nqr6fck"
 [autoload]
 
 GlobalValues="*uid://sobspau6m32g"
+Lens="*uid://b2tsp3rvd0lum"
 
 [display]
 

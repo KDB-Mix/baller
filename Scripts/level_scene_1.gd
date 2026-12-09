@@ -7,10 +7,12 @@ extends Node2D
 @onready var switchable_tiles_1: TileMapLayer = $"switchable tiles 1"
 @onready var camera_2d: Camera2D = $Player/Camera2D
 @onready var tutorial_crank_down: RichTextLabel = $"Tutorials/Tutorial crank down"
+
 var next_level: PackedScene = load("res://Scenes/level_scene_2.tscn")
 
 func _ready() -> void:
-	GlobalValues.checkpoint_pos = Vector2(196, 175)
+	lens_open()
+	GlobalValues.checkpoint_pos = Vector2(163, 234)
 	GlobalValues.input_device_changed.connect(_on_input_device_changed)
 
 func _input(event: InputEvent) -> void:
@@ -64,5 +66,15 @@ func button_pressed(button_id: String):
 
 func _on_win_body_entered(body: Node2D) -> void:
 	if body is Player:
-		await get_tree().create_timer(1).timeout
+		var lens_tween_close: Tween = create_tween()
+		lens_tween_close.tween_property(Lens.lens_rect, "shader_parameter/lens_size", 0, .5)
+		AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), 0)
+		await get_tree().create_timer(.5).timeout
 		get_tree().change_scene_to_packed(next_level)
+
+func lens_open():
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), 0)
+	await get_tree().create_timer(.5).timeout
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), 100)
+	var lens_tween_open: Tween = create_tween()
+	lens_tween_open.tween_property(Lens.lens_rect, "shader_parameter/lens_size", 1, .5)

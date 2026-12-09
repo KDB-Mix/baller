@@ -123,7 +123,7 @@ enabled = false
 tile_set = ExtResource("1_3qan4")
 
 [node name="Player" parent="." unique_id=51225233 instance=ExtResource("2_xvpwf")]
-position = Vector2(196, 175)
+position = Vector2(163, 234)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1647722217]
 limit_left = -48

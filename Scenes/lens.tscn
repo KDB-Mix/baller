@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b2tsp3rvd0lum"]
+
+[ext_resource type="Shader" uid="uid://dhkdnfepbd4px" path="res://Resources/Shaders/lens overlay.gdshader" id="1_5aujh"]
+[ext_resource type="Script" uid="uid://cxsjhyuhxjdps" path="res://Scripts/lens.gd" id="1_cblf2"]
+
+[sub_resource type="Gradient" id="Gradient_3lsfw"]
+colors = PackedColorArray(0, 0, 0, 1, 0.8784314, 0.9529412, 0.9411765, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3lsfw"]
+gradient = SubResource("Gradient_3lsfw")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h04kk"]
+shader = ExtResource("1_5aujh")
+shader_parameter/lens_mask = SubResource("GradientTexture2D_3lsfw")
+shader_parameter/color_pick = Color(0, 0, 0, 1)
+shader_parameter/lens_size = 0.0
+
+[node name="lens" type="CanvasLayer" unique_id=976241380]
+layer = 100
+script = ExtResource("1_cblf2")
+
+[node name="lens rect" type="ColorRect" parent="." unique_id=681162062]
+z_index = 100
+z_as_relative = false
+material = SubResource("ShaderMaterial_h04kk")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
