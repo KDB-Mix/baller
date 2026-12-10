@@ -27,6 +27,7 @@ shader = ExtResource("8_h04kk")
 shader_parameter/mask = SubResource("NoiseTexture2D_h04kk")
 shader_parameter/main_color = Color(0, 0, 0, 1)
 shader_parameter/blob_color = Color(0.32941177, 0.32941177, 0.32941177, 1)
+shader_parameter/target_res = Vector2(420, 360)
 
 [node name="Level scene 1" type="Node2D" unique_id=1280310213]
 script = ExtResource("1_b6p4w")
