@@ -25,7 +25,7 @@ func _input(event: InputEvent) -> void:
 		if GlobalValues.crank_level == 10:
 			crank_11.play()
 			Input.start_joy_vibration(GlobalValues.current_controller_id, 1, .2, .3)
-		else:
+		elif GlobalValues.crank_level < 10:
 			crank_switch.play()
 		GlobalValues.crank_level+=1
 		GlobalValues.crank_level = clamp(GlobalValues.crank_level, 1, 11)
@@ -34,7 +34,7 @@ func _input(event: InputEvent) -> void:
 		if GlobalValues.crank_level == 11:
 			crank_11_off.play()
 			Input.start_joy_vibration(GlobalValues.current_controller_id, .1, .5, .3)
-		else:
+		elif GlobalValues.crank_level > 1:
 			crank_switch.play()
 		GlobalValues.crank_level-=1
 		GlobalValues.crank_level = clamp(GlobalValues.crank_level, 1, 11)

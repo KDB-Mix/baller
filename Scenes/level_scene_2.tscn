@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cv83ge66kyswm" path="res://Scenes/crank.tscn" id="3_jh120"]
 [ext_resource type="PackedScene" uid="uid://bqxrhc4lnen1a" path="res://Scenes/spike.tscn" id="5_jh120"]
 [ext_resource type="PackedScene" uid="uid://lc7pg85i2wmg" path="res://Scenes/button.tscn" id="6_da5rn"]
+[ext_resource type="Shader" uid="uid://b253k7w0exb1k" path="res://Resources/Shaders/Background.gdshader" id="8_tvkrx"]
 
 [sub_resource type="Animation" id="Animation_jh120"]
 resource_name = "Moving"
@@ -48,6 +49,22 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_da5rn"]
 size = Vector2(57, 122)
+
+[sub_resource type="Gradient" id="Gradient_tvkrx"]
+offsets = PackedFloat32Array(0.3432836, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ohh78"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kh1ki"]
+noise = SubResource("FastNoiseLite_ohh78")
+color_ramp = SubResource("Gradient_tvkrx")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jvd7q"]
+shader = ExtResource("8_tvkrx")
+shader_parameter/mask = SubResource("NoiseTexture2D_kh1ki")
+shader_parameter/main_color = Color(0, 0, 0, 1)
+shader_parameter/blob_color = Color(0.32915837, 0.3291584, 0.3291584, 1)
 
 [node name="Level scene 2" type="Node2D" unique_id=574547444]
 script = ExtResource("1_6gdfb")
@@ -543,5 +560,23 @@ position = Vector2(2246, -561)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Win" unique_id=1811720721]
 position = Vector2(18.5, -22)
 shape = SubResource("RectangleShape2D_da5rn")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1815211904]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(512, 512)
+repeat_times = 5
+
+[node name="ColorRect" type="ColorRect" parent="Parallax2D" unique_id=1703043715]
+show_behind_parent = true
+z_index = -5
+material = SubResource("ShaderMaterial_jvd7q")
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 512.0
+offset_bottom = 512.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="body_entered" from="Win" to="." method="_on_win_body_entered"]

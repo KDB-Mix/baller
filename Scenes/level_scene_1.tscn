@@ -7,9 +7,26 @@
 [ext_resource type="PackedScene" uid="uid://cv83ge66kyswm" path="res://Scenes/crank.tscn" id="3_xvpwf"]
 [ext_resource type="PackedScene" uid="uid://bqxrhc4lnen1a" path="res://Scenes/spike.tscn" id="5_rrfx2"]
 [ext_resource type="PackedScene" uid="uid://lc7pg85i2wmg" path="res://Scenes/button.tscn" id="6_nbhka"]
+[ext_resource type="Shader" uid="uid://b253k7w0exb1k" path="res://Resources/Shaders/Background.gdshader" id="8_h04kk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kh1ki"]
 size = Vector2(183, 122)
+
+[sub_resource type="Gradient" id="Gradient_lbxml"]
+offsets = PackedFloat32Array(0.3432836, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7heqo"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_h04kk"]
+noise = SubResource("FastNoiseLite_7heqo")
+color_ramp = SubResource("Gradient_lbxml")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aehvw"]
+shader = ExtResource("8_h04kk")
+shader_parameter/mask = SubResource("NoiseTexture2D_h04kk")
+shader_parameter/main_color = Color(0, 0, 0, 1)
+shader_parameter/blob_color = Color(0.32941177, 0.32941177, 0.32941177, 1)
 
 [node name="Level scene 1" type="Node2D" unique_id=1280310213]
 script = ExtResource("1_b6p4w")
@@ -289,5 +306,23 @@ position = Vector2(4118, -221)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Win" unique_id=1779329350]
 position = Vector2(81.5, -22)
 shape = SubResource("RectangleShape2D_kh1ki")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1794914207]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(512, 512)
+repeat_times = 5
+
+[node name="ColorRect" type="ColorRect" parent="Parallax2D" unique_id=983523369]
+show_behind_parent = true
+z_index = -5
+material = SubResource("ShaderMaterial_aehvw")
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 512.0
+offset_bottom = 512.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="body_entered" from="Win" to="." method="_on_win_body_entered"]

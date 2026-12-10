@@ -1,6 +1,28 @@
 [gd_scene format=3 uid="uid://gmmw7c1rsepx"]
 
 [ext_resource type="Script" uid="uid://ci14j8ugqghun" path="res://Scripts/main_menu.gd" id="1_28flt"]
+[ext_resource type="Shader" uid="uid://b253k7w0exb1k" path="res://Resources/Shaders/Background.gdshader" id="2_1ehe0"]
+[ext_resource type="AudioStream" uid="uid://cpurk7ts4xrj8" path="res://sfx/click.wav" id="2_48xlc"]
+
+[sub_resource type="Gradient" id="Gradient_cp0ys"]
+offsets = PackedFloat32Array(0.43283582, 0.9029851)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_opfnp"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n45e2"]
+width = 256
+height = 256
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_opfnp")
+color_ramp = SubResource("Gradient_cp0ys")
+normalize = false
+seamless_blend_skirt = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ce3w2"]
+shader = ExtResource("2_1ehe0")
+shader_parameter/mask = SubResource("NoiseTexture2D_n45e2")
+shader_parameter/main_color = Color(0, 0, 0, 1)
+shader_parameter/blob_color = Color(0.32941177, 0.32941177, 0.32941177, 1)
 
 [sub_resource type="InputEventKey" id="InputEventKey_28flt"]
 device = -1
@@ -16,6 +38,17 @@ events = [SubResource("InputEventKey_28flt"), SubResource("InputEventJoypadButto
 
 [node name="Main menu" type="CanvasLayer" unique_id=59262792]
 script = ExtResource("1_28flt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=310433863]
+show_behind_parent = true
+z_index = -5
+material = SubResource("ShaderMaterial_ce3w2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=875341881]
 anchors_preset = 15
@@ -46,5 +79,12 @@ action_mode = 0
 button_mask = 3
 shortcut = SubResource("Shortcut_tvkrx")
 text = "Play"
+
+[node name="click" type="AudioStreamPlayer2D" parent="." unique_id=1858636296]
+stream = ExtResource("2_48xlc")
+volume_db = 24.0
+max_distance = 100000000000.0
+attenuation = 0.0
+panning_strength = 0.0
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/Button" to="." method="_on_button_pressed"]
