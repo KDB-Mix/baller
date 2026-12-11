@@ -27,7 +27,6 @@ shader = ExtResource("8_h04kk")
 shader_parameter/mask = SubResource("NoiseTexture2D_h04kk")
 shader_parameter/main_color = Color(0, 0, 0, 1)
 shader_parameter/blob_color = Color(0.32941177, 0.32941177, 0.32941177, 1)
-shader_parameter/target_res = Vector2(420, 360)
 
 [node name="Level scene 1" type="Node2D" unique_id=1280310213]
 script = ExtResource("1_b6p4w")
@@ -94,7 +93,8 @@ offset_left = 1740.0
 offset_top = 94.0
 offset_right = 1988.0
 offset_bottom = 186.0
-text = "Press mouse wheel up to jump higher
+bbcode_enabled = true
+text = "Press mouse wheel up or [img]res://Sprites/icon arrow up.png[/img] to jump higher
 You can see the crank in the top left corner"
 fit_content = true
 
@@ -128,7 +128,7 @@ offset_top = -287.0
 offset_right = 3581.0
 offset_bottom = -195.0
 bbcode_enabled = true
-text = "Crank down with mouse wheel down"
+text = "Crank down with mouse wheel down or [img]res://Sprites/icon arrow down.png[/img]"
 fit_content = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2033290607]

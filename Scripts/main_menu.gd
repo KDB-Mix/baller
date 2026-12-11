@@ -5,6 +5,7 @@ var first_level: PackedScene = load("res://Scenes/level_scene_1.tscn")
 @onready var button: Button = $MarginContainer/VBoxContainer/CenterContainer/Button
 
 func _ready() -> void:
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), 100)
 	var lens_tween_open: Tween = create_tween()
 	lens_tween_open.tween_property(Lens.lens_rect, "shader_parameter/lens_size", 1, .5)
 

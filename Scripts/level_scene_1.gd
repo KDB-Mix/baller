@@ -18,8 +18,8 @@ func _ready() -> void:
 func _on_input_device_changed(type: GlobalValues.InputType):
 	var icon_path_move = "res://Sprites/AD icon.png"
 	var icon_jump = "Space"
-	var crank_up = "mouse wheel up"
-	var crank_down = "mouse wheel down"
+	var crank_up = "mouse wheel up or [img]res://Sprites/icon arrow up.png[/img]"
+	var crank_down = "mouse wheel down or [img]res://Sprites/icon arrow down.png[/img]"
 	if type != GlobalValues.InputType.KEYBOARD_MOUSE:
 		icon_path_move = "res://Sprites/Analog icon left.png"
 		crank_up = "Rb"
